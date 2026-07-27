@@ -1,9 +1,6 @@
 protegerAdmin();
 
-//CONFIGURAÇÕES CLOUDINARY
 
-const CLOUD_NAME = "gumshwlu";
-const UPLOAD_PRESET = "st-cursos-upload";
 
 //API PLANILHA
 
@@ -143,13 +140,13 @@ inputImagem.addEventListener("change", async () => {
 
     formData.append("file", arquivo);
 
-    formData.append("upload_preset", UPLOAD_PRESET);
+    formData.append("upload_preset", CLOUDINARY.UPLOAD_PRESET);
 
     try {
 
         const resposta = await fetch(
 
-            `https://api.cloudinary.com/v1_1/${CLOUD_NAME}/image/upload`,
+            `https://api.cloudinary.com/v1_1/${CLOUDINARY.CLOUD_NAME}/image/upload`,
 
             {
 
@@ -269,9 +266,7 @@ async function carregarProdutos() {
 
     try {
 
-        const resposta = await fetch(API_URL);
-
-        produtos = await resposta.json();
+        produtos = await api.listarProdutos();
 
         const lista = document.getElementById("lista-produtos");
 
@@ -409,7 +404,7 @@ function fecharModalExcluir() {
 
 //FUNÇÃO PARA LIMPAR FORMULÁRIO
 
-function limparFormulario(){
+function limparFormulario() {
 
     document.getElementById("nome").value = "";
 
@@ -428,10 +423,10 @@ function limparFormulario(){
     document.getElementById("novidade").checked = false;
 
     document.getElementById("previewImagem").src =
-    "https://placehold.co/350x500?text=Capa";
+        "https://placehold.co/350x500?text=Capa";
 
     document.getElementById("nomeImagem").textContent =
-    "Nenhuma imagem selecionada";
+        "Nenhuma imagem selecionada";
 
     document.getElementById("imagem").value = "";
 

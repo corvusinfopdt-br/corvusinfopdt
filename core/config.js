@@ -34,3 +34,12 @@ const ROTAS = {
     ADMIN: "../admin/admin.html"
 
 };
+
+const CLOUDINARY = {
+
+    CLOUD_NAME: "gumshwlu",
+
+    UPLOAD_PRESET: "st-cursos-upload"
+
+
+};

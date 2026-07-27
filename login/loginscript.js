@@ -50,7 +50,7 @@ async function respostaGoogle(resposta) {
     try {
 
         const resultado = await api.login(usuario);
-        
+
         usuario.cargo = resultado.cargo;
 
         atualizarSessao(usuario);
@@ -61,9 +61,9 @@ async function respostaGoogle(resposta) {
 
         console.error(erro);
 
-    }
+        return;
 
-    atualizarSessao(usuario);
+    }
 
     console.log(usuario);
 

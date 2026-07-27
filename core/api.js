@@ -1,3 +1,9 @@
+//======================================
+// ST CURSOS - API
+//======================================
+
+
+
 const api = {
 
     async post(dados) {
@@ -36,6 +42,18 @@ const api = {
 
         });
 
+    },
+
+    async listarProdutos() {
+
+        const resposta = await fetch(API_URL);
+
+        return await resposta.json();
+
     }
+
+    
+
+
 
 };

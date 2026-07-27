@@ -1,8 +1,14 @@
+//======================================
+// ST CURSOS - GUARDS
+//======================================
+
+
+
 function protegerAdmin(){
 
     if (!estaLogado()) {
 
-        window.location.href = "../login/login.html";
+        window.location.href = ROTAS.LOGIN;
 
         return;
 
@@ -10,7 +16,7 @@ function protegerAdmin(){
 
     if (!ehAdmin()) {
 
-        window.location.href = "../index.html";
+        window.location.href = ROTAS.HOME;
 
         return;
     }

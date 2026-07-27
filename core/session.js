@@ -50,6 +50,12 @@ async function sincronizarSessao() {
 
     }
 
+    const dados = await api.buscarCargo(usuario.email);
+
+    usuario.cargo = dados.cargo;
+
+    atualizarSessao(usuario);
+
     return usuario;
 
 }

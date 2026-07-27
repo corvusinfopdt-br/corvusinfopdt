@@ -1274,7 +1274,8 @@ async function carregarUsuario() {
 
     document.getElementById("btnEntrar").style.display = "none";
     document.getElementById("btnAdmin").style.display =
-        ehAdmin()
+    
+        podeVerPainelAdmin()
             ? "block"
             : "none";
 
@@ -1296,33 +1297,7 @@ async function carregarUsuario() {
 
 }
 
-async function atualizarCargo() {
 
-    const usuario = obterSessao();
-
-    if (!usuario) return;
-
-    const resposta = await fetch(API_URL, {
-
-        method: "POST",
-
-        body: JSON.stringify({
-
-            acao: "buscarCargo",
-
-            email: usuario.email
-
-        })
-
-    });
-
-    const dados = await resposta.json();
-
-    usuario.cargo = dados.cargo;
-
-    atualizarSessao(usuario);
-
-}
 
 document.addEventListener("click", function (e) {
 
@@ -1342,7 +1317,7 @@ document.addEventListener("click", function (e) {
     } else {
 
         menu.style.display = "none";
-
+        ''
     }
 
 });
@@ -1350,7 +1325,7 @@ document.addEventListener("click", function (e) {
 
 async function iniciarSite() {
 
-    await atualizarCargo();
+    await sincronizarSessao();
 
     carregarUsuario();
 

@@ -4,18 +4,24 @@
 
 function ehAdmin() {
 
-    return obterCargoAtual() === "admin";
+    return obterCargoAtual() === CARGOS.ADMIN;
 
 }
 
 function ehUsuario() {
 
-    return obterCargoAtual() === "usuario";
+    return obterCargoAtual() === CARGOS.USUARIO;
 
 }
 
 function temPermissao(cargo) {
 
     return obterCargoAtual() === cargo;
+
+}
+
+function podeVerPainelAdmin() {
+
+    return ehAdmin();
 
 }
