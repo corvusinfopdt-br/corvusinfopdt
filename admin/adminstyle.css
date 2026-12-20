@@ -1,3 +1,24 @@
+/* ==========================================================
+   CORVUS INFOPRODUTOS - PAINEL DE PRODUTOS
+   Paleta: branco + preto + destaque petróleo
+========================================================== */
+
+:root {
+    --bg: #f5f7f8;
+    --card: #ffffff;
+    --field: #f1f3f4;
+    --primary: #0e8a8f;
+    --primaryHover: #0a6b70;
+    --ink: #0a0a0a;
+    --inkHover: #2a2a2d;
+    --tint: rgba(14, 138, 143, .10);
+    --text: #0a0a0a;
+    --gray: #5b5b63;
+    --border: #e1e1e4;
+    --danger: #dc2626;
+    --dangerHover: #b91c1c;
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -5,447 +26,313 @@
 }
 
 body {
-
-    background: #111315;
-
-    color: white;
-
+    background: var(--bg);
+    color: var(--text);
     font-family: Arial, Helvetica, sans-serif;
+}
 
+input[type="checkbox"],
+input[type="radio"] {
+    accent-color: var(--primary);
 }
 
 .header {
-
     display: flex;
-
     align-items: center;
-
     justify-content: space-between;
-
     padding: 30px 60px;
-
-    border-bottom: 1px solid rgba(255, 255, 255, .08);
-
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, .05);
 }
 
 .logo {
-
     font-size: 28px;
-
     font-weight: bold;
-
-    color: #22c55e;
-
+    color: var(--primary);
 }
 
 .header h1 {
-
     font-size: 32px;
-
 }
 
 .header p {
-
-    color: #9ca3af;
-
+    color: var(--gray);
     margin-top: 5px;
-
 }
 
 main {
-
     width: min(1300px, 95%);
-
     margin: auto;
-
     padding: 40px 0;
-
 }
 
 .topo {
-
     display: flex;
-
     justify-content: flex-end;
-
     margin-bottom: 30px;
-
 }
 
 #btnNovoProduto {
-
-    background: #22c55e;
-
-    color: white;
-
+    background: var(--primary);
+    color: #fff;
     border: none;
-
     padding: 15px 25px;
-
     border-radius: 12px;
-
     font-weight: bold;
-
     cursor: pointer;
-
     transition: .3s;
-
 }
 
 #btnNovoProduto:hover {
-
+    background: var(--primaryHover);
     transform: translateY(-2px);
-
-    box-shadow: 0 15px 35px rgba(34, 197, 94, .35);
-
+    box-shadow: 0 15px 35px rgba(14, 138, 143, .35);
 }
 
 .pesquisa {
-
     margin-bottom: 35px;
-
 }
 
 .pesquisa input {
-
     width: 100%;
-
     padding: 18px;
-
-    border: none;
-
+    border: 1px solid var(--border);
     border-radius: 14px;
-
-    background: #1b1f24;
-
-    color: white;
-
+    background: var(--card);
+    color: var(--text);
     font-size: 16px;
-
     outline: none;
+    transition: .25s;
+}
 
+.pesquisa input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px var(--tint);
 }
 
 #lista-produtos {
-
     display: grid;
-
     grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-
     gap: 25px;
-
 }
 
 /* ================= MODAL ================= */
 
 .modal {
-
     display: none;
-
     position: fixed;
-
     inset: 0;
-
-    background: rgba(0, 0, 0, .7);
-
+    background: rgba(10, 10, 10, .55);
     justify-content: center;
-
     align-items: center;
-
     z-index: 9999;
-
 }
 
 .modal-content {
-
     width: 1100px;
-
     max-width: 95%;
-
-    background: #181c20;
-
+    background: var(--card);
     border-radius: 20px;
-
     overflow: hidden;
-
+    box-shadow: 0 25px 60px rgba(0, 0, 0, .25);
     animation: fade .25s;
-
 }
 
 .modal-header {
-
     display: flex;
-
     justify-content: space-between;
-
     align-items: center;
-
     padding: 20px 30px;
-
-    border-bottom: 1px solid rgba(255, 255, 255, .08);
-
+    border-bottom: 1px solid var(--border);
+    border-top: 4px solid var(--primary);
 }
 
 .modal-header h2 {
-
-    color: #22c55e;
-
+    color: var(--primary);
 }
 
 .modal-header button {
-
     background: none;
-
     border: none;
-
-    color: white;
-
+    color: var(--text);
     font-size: 30px;
-
     cursor: pointer;
-
 }
 
 .modal-body {
-
     display: grid;
-
     grid-template-columns: 300px 1fr;
-
     gap: 25px;
-
 }
 
 .preview {
-
-    background: #111315;
-
+    background: var(--bg);
     display: flex;
-
     justify-content: center;
-
     align-items: center;
-
     padding: 30px;
-
 }
 
 .preview img {
-
     width: 100%;
-
     height: 390px;
-
     object-fit: cover;
-
     border-radius: 15px;
-
 }
 
 .formulario {
-
     padding: 30px;
-
     display: flex;
-
     flex-direction: column;
-
     gap: 15px;
-
 }
 
 .formulario input,
-
 .formulario textarea,
-
 .formulario select {
-
-    background: #23272d;
-
-    border: none;
-
-    color: white;
-
+    background: var(--field);
+    border: 1px solid var(--border);
+    color: var(--text);
     padding: 14px;
-
     border-radius: 12px;
-
     outline: none;
+    transition: .25s;
+}
 
+.formulario input:focus,
+.formulario textarea:focus,
+.formulario select:focus {
+    border-color: var(--primary);
+    background: #fff;
+    box-shadow: 0 0 0 4px var(--tint);
 }
 
 .formulario textarea {
-
     resize: none;
-
     height: 120px;
-
 }
 
 .checks {
-
     display: flex;
-
     gap: 25px;
-
 }
 
 .checks label {
-
     display: flex;
-
     gap: 8px;
-
     align-items: center;
-
 }
 
 #salvarProduto {
-
     margin-top: 15px;
-
-    background: #22c55e;
-
-    color: white;
-
+    background: var(--primary);
+    color: #fff;
     border: none;
-
     padding: 16px;
-
     border-radius: 12px;
-
     cursor: pointer;
-
     font-weight: bold;
-
     font-size: 16px;
+    transition: .3s;
+}
 
+#salvarProduto:hover {
+    background: var(--primaryHover);
 }
 
 @keyframes fade {
-
     from {
-
         opacity: 0;
-
         transform: scale(.95);
-
     }
 
     to {
-
         opacity: 1;
-
         transform: scale(1);
+    }
+}
 
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: scale(.95);
     }
 
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
 }
 
 .upload-area {
-
-    border: 2px dashed #22c55e;
-
+    border: 2px dashed var(--primary);
     border-radius: 15px;
-
     padding: 25px;
-
     text-align: center;
-
     cursor: pointer;
-
     transition: .3s;
-
-    background: #1e293b;
-
+    background: #eef8f8;
 }
 
 .upload-area:hover {
-
-    background: #273449;
-
+    background: #dff1f2;
 }
 
 .upload-area h3 {
-
-    color: #22c55e;
-
+    color: var(--primary);
     margin-bottom: 8px;
-
 }
 
 .upload-area p {
-
-    color: #b7b7b7;
-
+    color: var(--gray);
     font-size: 14px;
-
 }
 
 #btnEscolherImagem {
-
-    background: #22c55e;
-
-    color: white;
-
+    background: var(--primary);
+    color: #fff;
     border: none;
-
     padding: 12px 18px;
-
     border-radius: 10px;
-
     cursor: pointer;
-
     font-weight: bold;
-
     transition: .3s;
-
 }
 
 #btnEscolherImagem:hover {
-
+    background: var(--primaryHover);
     transform: translateY(-2px);
-
 }
 
 #nomeImagem {
-
-    color: #cbd5e1;
-
+    color: var(--gray);
     font-size: 14px;
-
 }
 
 .linha {
-
     display: flex;
-
     gap: 15px;
-
 }
 
 .linha select {
-
     flex: 2;
-
 }
 
 .linha input {
-
     flex: 1;
-
 }
 
 #toast {
     position: fixed;
     bottom: 30px;
     right: 30px;
-    background: #1f2937;
+    background: var(--ink);
     color: #fff;
     padding: 16px 22px;
     border-radius: 12px;
     font-weight: 600;
-    box-shadow: 0 15px 35px rgba(0, 0, 0, .35);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, .3);
     opacity: 0;
     transform: translateY(20px);
     transition: .35s;
@@ -459,7 +346,7 @@ main {
 }
 
 #toast.sucesso {
-    border-left: 5px solid #22c55e;
+    border-left: 5px solid #2dd4d4;
 }
 
 #toast.erro {
@@ -467,78 +354,59 @@ main {
 }
 
 #confirmar-excluir {
-    background: #dc2626;
+    background: var(--danger);
     color: #fff;
 }
 
 #confirmar-excluir:hover {
-    background: #b91c1c;
+    background: var(--dangerHover);
 }
 
 #cancelar-excluir {
+    background: #e5e7eb;
+    color: var(--text);
+}
+
+#cancelar-excluir:hover {
     background: #d1d5db;
 }
 
 #modal-excluir {
-
     display: none;
-
     position: fixed;
-
     inset: 0;
-
-    background: rgba(0, 0, 0, .55);
-
+    background: rgba(10, 10, 10, .55);
     justify-content: center;
-
     align-items: center;
-
     z-index: 9999;
-
 }
 
 #modal-excluir-content {
-
     width: 420px;
-
-    background: rgb(34, 34, 34);
-
+    max-width: 92%;
+    background: var(--card);
+    color: var(--text);
     border-radius: 18px;
-
+    border-top: 4px solid var(--danger);
     padding: 24px 30px;
-
     display: flex;
-
     flex-direction: column;
-
     gap: 20px;
-
-    box-shadow: 0 25px 60px rgba(0, 0, 0, .35);
-
+    box-shadow: 0 25px 60px rgba(0, 0, 0, .3);
     animation: aparecer .25s ease;
-
 }
 
 .modal-buttons {
-
     display: flex;
-
     justify-content: flex-end;
-
     gap: 12px;
-
 }
 
 .modal-buttons button {
-
     padding: 12px 22px;
-
     border: none;
-
     border-radius: 10px;
-
     cursor: pointer;
-
 }
 
 /* ===========================
@@ -546,15 +414,10 @@ main {
 =========================== */
 
 #lista-produtos {
-
     display: grid;
-
     grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-
     gap: 28px;
-
     margin-top: 30px;
-
 }
 
 /* ===========================
@@ -562,71 +425,44 @@ main {
 =========================== */
 
 .produto-card {
-
-    background: #1b1f27;
-
-    border: 1px solid #2d3442;
-
+    background: var(--card);
+    border: 1px solid var(--border);
     border-radius: 18px;
-
     overflow: hidden;
-
     transition: .25s;
-
-    box-shadow: 0 8px 25px rgba(0, 0, 0, .25);
-
+    box-shadow: 0 8px 25px rgba(0, 0, 0, .07);
 }
 
 .produto-card:hover {
-
     transform: translateY(-6px);
-
-    box-shadow: 0 20px 40px rgba(0, 0, 0, .35);
-
+    border-color: var(--primary);
+    box-shadow: 0 20px 40px rgba(14, 138, 143, .22);
 }
 
 .produto-card img {
-
     width: 100%;
-
     height: 380px;
-
     object-fit: cover;
-
     display: block;
-
 }
 
 .produto-card h3 {
-
-    color: #fff;
-
+    color: var(--text);
     font-size: 1.2rem;
-
     margin: 18px 18px 8px;
-
 }
 
 .produto-card p {
-
     margin: 0 18px;
-
-    color: #9ca3af;
-
+    color: var(--gray);
     font-size: .95rem;
-
 }
 
 .produto-card strong {
-
     display: block;
-
     margin: 18px;
-
     font-size: 1.45rem;
-
-    color: #22c55e;
-
+    color: var(--primary);
 }
 
 /* ===========================
@@ -634,61 +470,38 @@ main {
 =========================== */
 
 .produto-acoes {
-
     display: flex;
-
     gap: 12px;
-
     padding: 0 18px 18px;
-
 }
 
 .produto-acoes button {
-
     flex: 1;
-
     border: none;
-
     border-radius: 12px;
-
     padding: 12px;
-
     font-size: 15px;
-
     font-weight: 600;
-
     cursor: pointer;
-
     transition: .25s;
-
 }
 
 .produto-acoes .editar {
-
-    background: #2563eb;
-
+    background: var(--ink);
     color: #fff;
-
 }
 
 .produto-acoes .editar:hover {
-
-    background: #1d4ed8;
-
+    background: var(--inkHover);
 }
 
 .produto-acoes .excluir {
-
-    background: #dc2626;
-
+    background: var(--danger);
     color: #fff;
-
 }
 
 .produto-acoes .excluir:hover {
-
-    background: #b91c1c;
-
+    background: var(--dangerHover);
 }
 
 /* ===========================
@@ -696,208 +509,133 @@ main {
 =========================== */
 
 @media (max-width:768px) {
-
     .header {
-
         flex-direction: column;
-
         justify-content: center;
-
         align-items: center;
-
         text-align: center;
-
         gap: 15px;
-
         padding: 20px;
-
     }
 
     .logo {
-
         font-size: 32px;
-
     }
 
     .header h1 {
-
         font-size: 28px;
-
     }
 
     .header p {
-
         font-size: 15px;
-
         margin-top: 8px;
-
         line-height: 1.5;
-
     }
-
 }
 
 @media (max-width:768px) {
-
     .modal {
-
         padding: 15px;
-
     }
 
     .modal-content {
-
         width: 100%;
-
         max-width: 100%;
-
         max-height: 95vh;
-
         overflow-y: auto;
-
         border-radius: 16px;
-
     }
 
     .modal-body {
-
         grid-template-columns: 1fr;
-
         gap: 20px;
-
         padding: 20px;
-
     }
 
     .modal-header {
-
         padding: 18px 20px;
-
     }
 
     .modal-header h2 {
-
         font-size: 22px;
-
     }
 
     .preview {
-
         padding: 20px;
-
     }
 
     .preview img {
-
         height: 220px;
-
         max-width: 280px;
-
     }
 
     .formulario {
-
         padding: 20px;
-
     }
 
     .formulario input,
-
     .formulario textarea,
-
     .formulario select {
-
         font-size: 16px;
-
     }
 
     .formulario textarea {
-
         height: 110px;
-
     }
 
     .linha {
-
         flex-direction: column;
-
     }
 
     .linha select,
-
     .linha input {
-
         width: 100%;
-
     }
 
     .checks {
-
         flex-direction: column;
-
         gap: 15px;
-
     }
 
     .upload-area {
-
         padding: 18px;
-
     }
 
     #btnEscolherImagem {
-
         width: 100%;
-
     }
 
     #nomeImagem {
-
         display: block;
-
         margin-top: 12px;
-
         word-break: break-word;
-
     }
-
 }
 
 .voltar {
-    
-
-    color: #fff;
-
-    border: 2px solid #22c55e;
-
+    background: transparent;
+    color: var(--text);
+    border: 2px solid var(--primary);
     padding: 12px 18px;
-
     border-radius: 10px;
-
     cursor: pointer;
-
     font-weight: bold;
-
     transition: .5s;
-    
-    box-shadow: 0 5px 10px rgba(34, 197, 94, .35);
+    box-shadow: 0 5px 10px rgba(14, 138, 143, .3);
 }
 
 .voltar:hover {
     transform: translateY(5px);
-    box-shadow: 0 15px 15px rgba(34, 197, 94, .35);
+    box-shadow: 0 15px 15px rgba(14, 138, 143, .3);
 }
 
 .voltar a {
     text-decoration: none;
     color: inherit;
-    
-    
 }
 
 .voltar a::after {
     font-size: 16px;
     content: " ←";
-    box-shadow: 0 15px 35px rgba(34, 197, 94, 0.35);
-
+    box-shadow: 0 15px 35px rgba(14, 138, 143, .35);
 }
