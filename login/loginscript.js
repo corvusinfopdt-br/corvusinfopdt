@@ -3,7 +3,7 @@ window.onload = () => {
 
     google.accounts.id.initialize({
 
-        client_id: "1004264785302-4pl5u75ge7jhl6i70gv3j9mfa5cjpsbl.apps.googleusercontent.com",
+        client_id: "1061744353909-3u9e77ad98hbgb83ol61o3egdvtkfflb.apps.googleusercontent.com",
 
         callback: respostaGoogle
 
